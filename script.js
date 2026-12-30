@@ -187,6 +187,19 @@ document.addEventListener('DOMContentLoaded', () => {
             dimensions: '50 x 40 cm',
             year: '2026',
             status: 'Disponible'
+        },
+        {
+            id: 15,
+            title: 'Who let the dogs out',
+            price: '$200.000',
+            originalPrice: '$250.000',
+            discountLabel: 'En descuento',
+            image: 'extracted_img_15.png',
+            category: 'mediano',
+            technique: 'Óleo sobre lienzo',
+            dimensions: '50 x 40 cm',
+            year: '2026',
+            status: 'Disponible'
         }
     ];
 
