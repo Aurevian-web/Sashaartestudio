@@ -174,6 +174,19 @@ document.addEventListener('DOMContentLoaded', () => {
             dimensions: '60 x 50 cm',
             year: '2026',
             status: 'Colección Privada'
+        },
+        {
+            id: 14,
+            title: 'Sugar rush',
+            price: '$200.000',
+            originalPrice: '$250.000',
+            discountLabel: 'En descuento',
+            image: 'extracted_img_14.png',
+            category: 'mediano',
+            technique: 'Óleo sobre lienzo',
+            dimensions: '50 x 40 cm',
+            year: '2026',
+            status: 'Disponible'
         }
     ];
 
@@ -218,7 +231,13 @@ document.addEventListener('DOMContentLoaded', () => {
         lightboxTech.textContent = painting.technique;
         lightboxDims.textContent = painting.dimensions;
         lightboxYear.textContent = painting.year;
-        lightboxPrice.textContent = painting.price;
+        if (painting.originalPrice) {
+            lightboxPrice.innerHTML = `<span class="price-original">${painting.originalPrice}</span><span class="price-current">${painting.price}</span><span class="price-discount-pill">${painting.discountLabel || 'En descuento'}</span>`;
+            lightboxPrice.classList.add('has-discount');
+        } else {
+            lightboxPrice.textContent = painting.price;
+            lightboxPrice.classList.remove('has-discount');
+        }
         lightboxStatus.textContent = painting.status;
 
         // Reset status classes
@@ -384,8 +403,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = document.createElement('div');
             card.classList.add('painting-card', 'reveal');
 
+            const discountBadgeHTML = painting.originalPrice
+                ? `<span class="discount-badge">${painting.discountLabel || 'En descuento'}</span>`
+                : '';
+
+            const priceHTML = painting.originalPrice
+                ? `<p class="painting-price has-discount"><span class="price-original">${painting.originalPrice}</span><span class="price-current">${painting.price}</span><span class="price-discount-pill">${painting.discountLabel || 'En descuento'}</span></p>`
+                : `<p class="painting-price">${painting.price}</p>`;
+
             card.innerHTML = `
                 <div class="painting-image-container">
+                    ${discountBadgeHTML}
                     <img src="${painting.image}" alt="${painting.title}" class="painting-image" loading="lazy">
                     <div class="painting-overlay">
                         <span class="view-details-btn">Detalles de Obra</span>
@@ -398,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="painting-dot">•</span>
                         <span class="painting-status ${painting.status === 'Disponible' ? 'status-available' : 'status-private'}">${painting.status}</span>
                     </div>
-                    <p class="painting-price">${painting.price}</p>
+                    ${priceHTML}
                 </div>
             `;
 
