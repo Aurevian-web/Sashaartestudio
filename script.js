@@ -421,7 +421,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : '';
 
             const priceHTML = painting.originalPrice
-                ? `<p class="painting-price has-discount"><span class="price-original">${painting.originalPrice}</span><span class="price-current">${painting.price}</span><span class="price-discount-pill">${painting.discountLabel || 'En descuento'}</span></p>`
+                ? `<p class="painting-price has-discount"><span class="price-original">${painting.originalPrice}</span><span class="price-current">${painting.price}</span></p>`
                 : `<p class="painting-price">${painting.price}</p>`;
 
             card.innerHTML = `
